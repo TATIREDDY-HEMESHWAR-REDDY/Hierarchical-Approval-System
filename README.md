@@ -2,6 +2,8 @@
 
 A MERN application for routing college requests (events, budgets, sponsorships) through a multi-level approval chain. Students submit a request, and it moves step by step through Staff, HOD and Admin. Only the role at the current step can approve or reject it.
 
+![Student view: two requests with their approval chains](docs/dashboard.jpg)
+
 ## Approval routes
 
 | Category | Route |
