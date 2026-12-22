@@ -1,8 +1,14 @@
 const mongoose = require("mongoose");
-const userSchema = new mongoose.Schema({
-  name: String,
-  email: String,
-  password: String,
-  role: { type: String, enum: ["student", "staff"], required: true }
-});
+const { ROLES } = require("../config/workflow");
+
+const userSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true, maxlength: 80 },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    password: { type: String, required: true, select: false },
+    role: { type: String, enum: ROLES, default: "student" },
+  },
+  { timestamps: true }
+);
+
 module.exports = mongoose.model("User", userSchema);
