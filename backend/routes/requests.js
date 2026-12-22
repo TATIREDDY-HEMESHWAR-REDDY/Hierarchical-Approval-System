@@ -58,6 +58,7 @@ router.post("/", requireRole("student"), async (req, res, next) => {
       chain: WORKFLOWS[category],
       history: [entry(req.user, "submitted")],
     });
+    await request.populate("student", "name email");
     res.status(201).json(request);
   } catch (err) {
     next(err);
